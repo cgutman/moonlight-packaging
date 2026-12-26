@@ -104,7 +104,7 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Setup Emulation
-        if: matrix.os == 'ubuntu-24.04'
+        if: matrix.target == 'riscv64' || matrix.target == 'armhf' || matrix.target == 'rpi'
         run: docker run --privileged --rm tonistiigi/binfmt --install all
 
       - name: Build Package
